@@ -1,0 +1,32 @@
+# Model Based Vacuum Cleaner using IDS
+
+def vacuum(state, depth, limit):
+    if state == ('Clean', 'Clean'):
+        print("Both rooms are clean!")
+        return True
+
+    if depth == limit:
+        return False
+
+    actions = [
+        ('Suck A', ('Clean', state[1])),
+        ('Suck B', (state[0], 'Clean'))
+    ]
+
+    for action, new_state in actions:
+        if new_state != state:
+            print(action)
+            if vacuum(new_state, depth + 1, limit):
+                return True
+
+    return False
+
+
+initial_state = ('Dirty', 'Dirty')
+
+for limit in range(1, 5):
+    print("\nDepth Limit:", limit)
+
+    if vacuum(initial_state, 0, limit):
+        print("Goal Reached!")
+        break
