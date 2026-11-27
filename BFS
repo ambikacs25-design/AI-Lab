@@ -1,0 +1,31 @@
+
+from collections import deque
+
+def bfs(start):
+    goal = ('Clean', 'Clean')
+    queue = deque([(start, [])])
+    visited = set()
+
+    while queue:
+        state, path = queue.popleft()
+
+        if state == goal:
+            print("Solution:", path)
+            return
+
+        if state in visited:
+            continue
+
+        visited.add(state)
+
+        actions = [
+            ("Suck A", ('Clean', state[1])),
+            ("Suck B", (state[0], 'Clean'))
+        ]
+
+        for action, new_state in actions:
+            if new_state != state and new_state not in visited:
+                queue.append((new_state, path + [action]))
+
+start = ('Dirty', 'Dirty')
+bfs(start)
