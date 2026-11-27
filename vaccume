@@ -1,0 +1,29 @@
+# Vacuum Cleaner Agent
+
+room = {
+    'A': 'Dirty',
+    'B': 'Dirty'
+}
+
+location = 'A'
+
+while True:
+    print("Current Location:", location)
+    print("Room Status:", room)
+
+    if room[location] == 'Dirty':
+        print("Room is Dirty. Cleaning...")
+        room[location] = 'Clean'
+    else:
+        print("Room is already Clean.")
+
+    if location == 'A':
+        location = 'B'
+    else:
+        location = 'A'
+
+    if room['A'] == 'Clean' and room['B'] == 'Clean':
+        print("Both rooms are Clean!")
+        break
+
+print("Cleaning Completed.")
