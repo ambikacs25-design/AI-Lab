@@ -1,0 +1,29 @@
+
+# Forward Chaining in AI
+
+facts = {"A", "B"}
+
+rules = [
+    ({"A", "B"}, "C"),
+    ({"C"}, "D"),
+    ({"D"}, "E")
+]
+
+def forward_chaining(facts, rules):
+    while True:
+        new_fact_found = False
+
+        for condition, result in rules:
+            if condition.issubset(facts) and result not in facts:
+                facts.add(result)
+                print("New fact:", result)
+                new_fact_found = True
+
+        if not new_fact_found:
+            break
+
+    return facts
+
+result = forward_chaining(facts, rules)
+
+print("Final Facts:", result)
